@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5dce68db0d9f734d9bc3c01140a1510, type: 3}
+  m_Name: GlobalGridInfo
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalGridInfo
+  itemHighlightColor: {r: 0.8301887, g: 0.8301887, b: 0.8301887, a: 0.19607843}
+  itemSelectedColor: {r: 0.5254457, g: 0.7484276, b: 0.22358681, a: 0.5882353}
+  itemDeselectedColor: {r: 0, g: 0, b: 0, a: 0}
+  invalidMoveColor: {r: 0.8867924, g: 0.22030364, b: 0.22030364, a: 0.39215687}
+  gridLengthX: 10
+  gridLengthY: 6
+  xPadding: 2
+  yPadding: 2
