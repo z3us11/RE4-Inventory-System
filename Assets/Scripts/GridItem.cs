@@ -14,6 +14,8 @@ public class GridItem : MonoBehaviour
     [Header("Positions")]
     [SerializeField] int startIndexX;
     [SerializeField] int startIndexY;
+    [Header("Conmtext Menu")]
+    [SerializeField] ContextMenu contextMenu;
 
     Color itemHighlightColor;
     Color itemSelectedColor;
@@ -35,6 +37,7 @@ public class GridItem : MonoBehaviour
     RectTransform selectionRt;
 
     bool isRotated = false;
+    bool isContextMenuOpen = false;
 
     bool itemHighlighted = false;
     bool isSelected = false;
@@ -241,4 +244,32 @@ public class GridItem : MonoBehaviour
     //    }
     //    (itemWidth, itemHeight) = (itemHeight, itemWidth);
     //}
+
+    public bool OpenContextMenu()
+    {
+        if(!isContextMenuOpen)
+        {
+            isContextMenuOpen = true;
+            contextMenu.OpenContextMenu(rt);
+
+            UnhighlightItem();
+            itemSelection.color = itemHighlightColor;
+
+        }
+        else
+        {
+            isContextMenuOpen= false;
+            contextMenu.CloseContextMenu();
+
+
+            UnhighlightItem();
+            HighlightItem();
+        }
+        return isContextMenuOpen;
+    }
+
+    public void CycleThroughContextMenuOptions(Vector2 dir)
+    {
+        contextMenu.CycleThroughOptions(dir);
+    }
 }

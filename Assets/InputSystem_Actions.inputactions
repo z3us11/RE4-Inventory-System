@@ -580,6 +580,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Context",
+                    "type": "Button",
+                    "id": "e366ab35-dcbe-48ad-8f9b-b796f36f097d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Rotate",
                     "type": "Button",
                     "id": "8fe738d1-5bcc-431e-b586-8463d165e886",
@@ -1016,6 +1025,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fdf3ed16-6b64-4304-8d6c-268d44c825e9",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Context",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -11,6 +11,7 @@ public class GridLayout : MonoBehaviour
 
     int currentItem = -1;
     bool itemSelected = false;
+    bool isContextMenuOpen = false;
 
     private InputSystem_Actions controls;
     void Awake()
@@ -33,51 +34,32 @@ public class GridLayout : MonoBehaviour
         {
             Vector2 move = controls.UI.Navigate.ReadValue<Vector2>();
 
-            //Input Right
-            if (move.x == 1)
+            if (isContextMenuOpen)
             {
-                if (!itemSelected)
-                {
-                    CycleThroughItems(true);
-                }
-                else
-                {
-                    gridItems[currentItem].MoveItem(Vector2.right);
-                }
+                gridItems[currentItem].CycleThroughContextMenuOptions(move);
+                return;
             }
-            //Input Left
-            else if (move.x == -1)
+
+            if (!itemSelected)
             {
-                if (!itemSelected)
-                {
-                    CycleThroughItems(false);
-                }
-                else
-                {
-                    gridItems[currentItem].MoveItem(Vector2.left);
-                }
+                CycleThroughItems(move.x == 1 || move.y == 1);
             }
-            //Input Up
-            else if (move.y == 1)
+            else
             {
-                if (itemSelected)
-                {
-                    gridItems[currentItem].MoveItem(Vector2.up);
-                }
+                gridItems[currentItem].MoveItem(move);
             }
-            //Input Down
-            else if (move.y == -1)
-            {
-                if (itemSelected)
-                {
-                    gridItems[currentItem].MoveItem(Vector2.down);
-                }
-            }
+            return;
+
         }
 
         if (controls.UI.Select.WasPressedThisFrame())
         {
             SelectItem();
+        }
+
+        if (controls.UI.Context.WasPressedThisFrame())
+        {
+            isContextMenuOpen = OpenContextMenu();
         }
 
         //if (itemSelected && controls.UI.Rotate.WasPressedThisFrame())
@@ -159,10 +141,10 @@ public class GridLayout : MonoBehaviour
         {
             selectedItemName.text = gridItems[currentItem].GetItemName();
         }
-        else
-        {
-            selectedItemName.text = "";
-        }
+        //else
+        //{
+        //    selectedItemName.text = "";
+        //}
 
     }
 
@@ -221,5 +203,11 @@ public class GridLayout : MonoBehaviour
             Debug.Log("Highlighting item " + currentItem);
             Debug.Log("Unhighlighting item " + (currentItem + 1 <= gridItems.Count - 1 ? currentItem + 1 : 0));
         }
+        selectedItemName.text = gridItems[currentItem].GetItemName();
+    }
+
+    bool OpenContextMenu()
+    {
+        return gridItems[currentItem].OpenContextMenu();
     }
 }
